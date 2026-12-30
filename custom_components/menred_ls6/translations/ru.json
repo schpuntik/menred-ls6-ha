@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Menred LS6.2 - подключение",
+        "description": "Modbus-шлюз / конвертер TCP-RS485, к которому подключены контроллеры LS6.2.",
+        "data": { "host": "Хост / IP-адрес", "port": "Порт", "framing": "Протокол", "scan_interval": "Интервал опроса (с)" }
+      },
+      "controller": {
+        "title": "Контроллер (Slave-ID) {count}",
+        "description": "Введите Slave-ID контроллера LS6.2 и названия комнат его термостатов. LS6.2 поддерживает до 6 термостатов; неиспользуемые комнаты оставьте пустыми.",
+        "data": {
+          "slave": "Slave-ID",
+          "name": "Название контроллера",
+          "room_1": "Комната 1",
+          "room_2": "Комната 2",
+          "room_3": "Комната 3",
+          "room_4": "Комната 4",
+          "room_5": "Комната 5",
+          "room_6": "Комната 6"
+        }
+      },
+      "more": {
+        "title": "Контроллер добавлен",
+        "description": "Установить ещё один Slave-ID?",
+        "menu_options": { "controller": "Добавить ещё один Slave-ID", "finish": "Завершить установку" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к шлюзу.",
+      "no_response": "Контроллер с этим Slave-ID не отвечает.",
+      "no_rooms": "Введите название хотя бы одной комнаты.",
+      "duplicate_slave": "Этот Slave-ID уже добавлен."
+    },
+    "abort": { "already_configured": "Этот шлюз уже настроен." }
+  },
+  "selector": {
+    "framing": {
+      "options": {
+        "modbus_tcp": "Modbus TCP (шлюз преобразует в RTU)",
+        "rtu_over_tcp": "RTU over TCP (прозрачный мост)"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Menred LS6.2 - Verbindung",
+        "description": "Modbus-Gateway / TCP-RS485-Wandler, an dem die LS6.2-Regler angeschlossen sind.",
+        "data": { "host": "Host / IP-Adresse", "port": "Port", "framing": "Protokoll", "scan_interval": "Abfrageintervall (s)" }
+      },
+      "controller": {
+        "title": "Regler (Slave-ID) {count}",
+        "description": "Gib die Slave-ID des LS6.2 und die Raumnamen seiner Thermostate ein. Der LS6.2 unterstützt bis zu 6 Thermostate; nicht benutzte Räume leer lassen.",
+        "data": {
+          "slave": "Slave-ID",
+          "name": "Reglername",
+          "room_1": "Raum 1",
+          "room_2": "Raum 2",
+          "room_3": "Raum 3",
+          "room_4": "Raum 4",
+          "room_5": "Raum 5",
+          "room_6": "Raum 6"
+        }
+      },
+      "more": {
+        "title": "Regler hinzugefügt",
+        "description": "Weitere Slave-ID installieren?",
+        "menu_options": { "controller": "Weitere Slave-ID hinzufügen", "finish": "Installation abschließen" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Gateway fehlgeschlagen.",
+      "no_response": "Der Regler mit dieser Slave-ID antwortet nicht.",
+      "no_rooms": "Gib mindestens einen Raumnamen ein.",
+      "duplicate_slave": "Diese Slave-ID wurde bereits hinzugefügt."
+    },
+    "abort": { "already_configured": "Dieses Gateway ist bereits eingerichtet." }
+  },
+  "selector": {
+    "framing": {
+      "options": {
+        "modbus_tcp": "Modbus TCP (Gateway wandelt in RTU um)",
+        "rtu_over_tcp": "RTU über TCP (transparente serielle Brücke)"
+      }
+    }
+  }
+}

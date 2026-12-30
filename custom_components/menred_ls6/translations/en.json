@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Menred LS6.2 - connection",
+        "description": "Modbus gateway / TCP-to-RS485 converter the LS6.2 controllers are connected to.",
+        "data": { "host": "Host / IP address", "port": "Port", "framing": "Protocol", "scan_interval": "Polling interval (s)" }
+      },
+      "controller": {
+        "title": "Controller (Slave-ID) {count}",
+        "description": "Enter the Slave-ID of the LS6.2 and name the rooms of its thermostats. The LS6.2 supports up to 6 thermostats; leave unused rooms empty.",
+        "data": {
+          "slave": "Slave-ID",
+          "name": "Controller name",
+          "room_1": "Room 1",
+          "room_2": "Room 2",
+          "room_3": "Room 3",
+          "room_4": "Room 4",
+          "room_5": "Room 5",
+          "room_6": "Room 6"
+        }
+      },
+      "more": {
+        "title": "Controller added",
+        "description": "Do you want to install another Slave-ID?",
+        "menu_options": { "controller": "Add another Slave-ID", "finish": "Finish installation" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the gateway.",
+      "no_response": "The controller with this Slave-ID did not respond.",
+      "no_rooms": "Enter at least one room name.",
+      "duplicate_slave": "This Slave-ID has already been added."
+    },
+    "abort": { "already_configured": "This gateway is already configured." }
+  },
+  "selector": {
+    "framing": {
+      "options": {
+        "modbus_tcp": "Modbus TCP (gateway converts to RTU)",
+        "rtu_over_tcp": "RTU over TCP (transparent serial bridge)"
+      }
+    }
+  }
+}
